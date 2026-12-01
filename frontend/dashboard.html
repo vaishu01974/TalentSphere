@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentSphere Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">TalentSphere</h2>
+    <div class="nav-links">
+        <span id="user-name">Welcome!</span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<section class="dashboard">
+
+    <h1 id="welcome-message">Welcome to TalentSphere!</h1>
+
+    <p class="dashboard-subtitle">
+        Your personal career development space.
+    </p>
+
+    <div class="dashboard-cards">
+
+        <!-- RESUME ANALYSIS -->
+        <div class="dashboard-card">
+            <h2>Resume Analysis</h2>
+            <p>Upload your resume and discover areas for improvement.</p>
+
+            <input type="file" id="resume-file" accept=".pdf,.docx">
+
+            <button onclick="uploadResume()">Analyze Resume</button>
+
+            <div id="upload-message" class="feature-result"></div>
+        </div>
+
+        <!-- SKILL ASSESSMENT -->
+        <div class="dashboard-card">
+            <h2>Skill Assessment</h2>
+            <p>Test your technical knowledge and evaluate your skills.</p>
+
+            <button onclick="showSkills()">Start Skill Assessment</button>
+
+            <div id="skills-section" hidden>
+                <h3>Technical Skills Quiz</h3>
+                <form id="quiz-form"></form>
+
+                <button type="button" onclick="submitQuiz()">
+                    Submit Assessment
+                </button>
+
+                <div id="quiz-result" class="feature-result"></div>
+            </div>
+        </div>
+
+        <!-- CAREER RECOMMENDATIONS -->
+        <div class="dashboard-card">
+            <h2>Career Recommendations</h2>
+            <p>Discover career paths based on your interests and skills.</p>
+
+            <button onclick="showCareers()">Explore Careers</button>
+
+            <div id="careers-section" hidden>
+                <h3>Select your skills</h3>
+
+                <label><input type="checkbox" value="python"> Python</label><br>
+                <label><input type="checkbox" value="java"> Java</label><br>
+                <label><input type="checkbox" value="sql"> SQL</label><br>
+                <label><input type="checkbox" value="machine learning"> Machine Learning</label><br>
+                <label><input type="checkbox" value="html"> HTML</label><br>
+                <label><input type="checkbox" value="css"> CSS</label><br>
+                <label><input type="checkbox" value="javascript"> JavaScript</label><br>
+                <label><input type="checkbox" value="communication"> Communication</label><br>
+                <label><input type="checkbox" value="excel"> Excel</label><br>
+
+                <button type="button" onclick="recommendCareers()">
+                    Get Recommendations
+                </button>
+
+                <div id="career-result" class="feature-result"></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

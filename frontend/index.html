@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2 class="logo">TalentSphere</h2>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <button onclick="openAuth('login')">Login</button>
+            <button onclick="openAuth('signup')">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Build Your Future with TalentSphere</h1>
+        <p>Your career journey starts here. Discover opportunities and showcase your talent.</p>
+        <button onclick="openAuth('signup')">Get Started</button>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <h2>Our Features</h2>
+
+        <div class="feature-card">
+            <h3>Resume Analysis</h3>
+            <p>Analyze your resume and identify areas for improvement.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Skill Assessment</h3>
+            <p>Discover your strengths and improve your skills.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Career Recommendations</h3>
+            <p>Explore career opportunities based on your profile.</p>
+        </div>
+    </section>
+
+    <!-- AUTHENTICATION POPUP -->
+    <div class="auth-overlay hidden" id="auth-overlay">
+
+        <div class="auth-modal">
+
+            <button type="button" class="close-btn"
+                onclick="closeAuth()">×</button>
+
+            <h2 id="auth-title">Welcome Back!</h2>
+
+            <p id="auth-subtitle">
+                Sign in to continue your career journey.
+            </p>
+
+            <form id="auth-form">
+
+                <div id="name-field" class="hidden">
+                    <label for="auth-name">Full Name</label>
+                    <input type="text" id="auth-name"
+                        placeholder="Enter your name">
+                </div>
+
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email"
+                    placeholder="Enter your email" required>
+
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password"
+                    placeholder="Enter your password" required>
+
+                <p id="auth-error" class="auth-error"></p>
+
+                <button type="submit" class="auth-submit"
+                    id="auth-submit-btn">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="auth-switch" id="auth-switch">
+                Don't have an account?
+                <a href="#" onclick="toggleAuthMode(event)">Sign Up</a>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
